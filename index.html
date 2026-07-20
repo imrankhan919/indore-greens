@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-primary-container": "#cbffc2",
+                            "on-secondary": "#ffffff",
+                            "secondary-fixed": "#e4e2dd",
+                            "primary-fixed-dim": "#88d982",
+                            "secondary-container": "#e1e0da",
+                            "surface-container-high": "#e8e8e6",
+                            "surface": "#f9f9f7",
+                            "on-primary": "#ffffff",
+                            "deep-forest": "#00473C",
+                            "tertiary-container": "#a85900",
+                            "charcoal-text": "#212121",
+                            "on-surface-variant": "#40493d",
+                            "outline": "#707a6c",
+                            "surface-container-lowest": "#ffffff",
+                            "primary-container": "#2e7d32",
+                            "on-background": "#1a1c1b",
+                            "surface-container": "#eeeeec",
+                            "error": "#ba1a1a",
+                            "on-secondary-fixed": "#1b1c19",
+                            "surface-bright": "#f9f9f7",
+                            "error-container": "#ffdad6",
+                            "primary-fixed": "#a3f69c",
+                            "on-tertiary-container": "#ffeee4",
+                            "inverse-primary": "#88d982",
+                            "secondary": "#5e5f5a",
+                            "on-tertiary-fixed-variant": "#6f3900",
+                            "primary": "#0d631b",
+                            "surface-dim": "#dadad8",
+                            "on-primary-fixed": "#002204",
+                            "on-secondary-fixed-variant": "#474743",
+                            "outline-variant": "#bfcaba",
+                            "surface-container-low": "#f4f4f2",
+                            "on-tertiary-fixed": "#2f1500",
+                            "inverse-surface": "#2f3130",
+                            "on-primary-fixed-variant": "#005312",
+                            "tomato-pop": "#F4511E",
+                            "tertiary-fixed": "#ffdcc4",
+                            "warm-beige": "#F7F4ED",
+                            "lime-vibe": "#8BC34A",
+                            "inverse-on-surface": "#f1f1ef",
+                            "on-surface": "#1a1c1b",
+                            "on-error": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "on-tertiary": "#ffffff",
+                            "tertiary-fixed-dim": "#ffb77f",
+                            "surface-variant": "#e2e3e1",
+                            "secondary-fixed-dim": "#c8c6c1",
+                            "on-secondary-container": "#63635e",
+                            "tertiary": "#844500",
+                            "surface-tint": "#1b6d24",
+                            "surface-container-highest": "#e2e3e1",
+                            "background": "#f9f9f7",
+                            "soft-mint": "#D8E5D6"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "gutter": "24px",
+                            "margin-mobile": "20px",
+                            "stack-md": "16px",
+                            "margin-desktop": "48px",
+                            "unit": "8px",
+                            "container-max-width": "1200px",
+                            "stack-sm": "8px",
+                            "stack-lg": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Manrope"],
+                            "body-md": ["Be Vietnam Pro"],
+                            "body-lg": ["Be Vietnam Pro"],
+                            "headline-lg": ["Manrope"],
+                            "headline-lg-mobile": ["Manrope"],
+                            "price-display": ["Manrope"],
+                            "label-caps": ["JetBrains Mono"],
+                            "display-lg": ["Manrope"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                            "price-display": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                            "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                        }
+                    },
+                },
+            }
+        } catch (_e) { }</script>
+    <meta charset="utf-8">
+</head>
+
+<body class="font-body-md text-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <header
+        class="bg-surface/85 dark:bg-inverse-surface/85 backdrop-blur-md shadow-sm docked full-width top-0 sticky z-50">
+        <nav
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-[1200px] mx-auto">
+            <div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">
+                IndoreGreens
+            </div>
+            <div class="hidden md:flex items-center gap-stack-lg">
+                <a href="#"
+                    class="font-body-md text-body-md text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1">Menu</a>
+                <a href="#"
+                    class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">Build
+                    Your Bowl</a>
+                <a href="#"
+                    class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">Subscriptions</a>
+                <a href="#"
+                    class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">About
+                    Us</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="hidden md:flex items-center text-on-surface-variant hover:text-primary transition-colors p-2 rounded-lg">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </button>
+                <button
+                    class="hidden md:flex items-center text-on-surface-variant hover:text-primary transition-colors p-2 rounded-lg">
+                    <span class="material-symbols-outlined">account_circle</span>
+                </button>
+                <button
+                    class="bg-primary text-on-primary px-6 py-2 rounded-full font-semibold scale-95 active:scale-90 transition-transform duration-200">
+                    Subscribe
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+                <div class="z-10 text-center lg:text-left">
+                    <span
+                        class="font-label-caps text-label-caps text-primary uppercase tracking-widest bg-soft-mint px-4 py-1.5 rounded-full mb-6 inline-block">Premium
+                        Vitality</span>
+                    <h1 class="font-display-lg text-4xl md:text-display-lg text-charcoal-text leading-tight mb-6">
+                        Healthy Meals.<br>Delivered <span class="text-primary italic">Fresh</span> Every Day.
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-secondary max-w-lg mb-10 mx-auto lg:mx-0">
+                        Indore's first chef-curated salad subscription service. Farm-to-bowl freshness delivered to
+                        Vijay Nagar, Palasia, and beyond.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button
+                            class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline-md text-lg hover:bg-primary-container transition-all premium-shadow">
+                            Subscribe Now
+                        </button>
+                        <button
+                            class="bg-transparent border-2 border-outline-variant text-primary px-8 py-4 rounded-full font-headline-md text-lg hover:bg-soft-mint transition-all">
+                            View Menu
+                        </button>
+                    </div>
+                    <div class="mt-12 flex items-center justify-center lg:justify-start gap-4">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-high"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-surface-dim"></div>
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-secondary-container"></div>
+                        </div>
+                        <p class="font-body-md text-sm text-secondary">
+                            <span class="font-bold text-charcoal-text">500+</span> Healthy Indoreans subscribed
+                        </p>
+                    </div>
+                </div>
+                <div class="relative mt-12 lg:mt-0 flex justify-center">
+                    <!-- Glassmorphic Card Decoration -->
+                    <div
+                        class="absolute -top-10 -left-10 bg-white/40 backdrop-blur-md p-6 rounded-2xl premium-shadow z-20 floating hidden md:block">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-lime-vibe/20 p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-primary"
+                                    style="font-variation-settings: 'FILL' 1;">eco</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-charcoal-text">100% Organic</p>
+                                <p class="text-[10px] text-secondary">Locally Sourced</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Main Hero Image (Layout Ref 1) -->
+                    <div class="relative w-full max-w-[500px]">
+                        <div
+                            class="aspect-square rounded-full bg-soft-mint absolute inset-0 -z-10 scale-105 opacity-50">
+                        </div>
+                        <img class="w-full h-full object-contain drop-shadow-2xl"
+                            data-alt="A premium, high-resolution, appetizing salad bowl on a clean, light wooden table. Natural lighting, vibrant fresh greens, colorful vegetables, and organic chickpeas."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOETBQi6CuMmW-BbuvnTPpgC5o9qkGGCVKYQ8ItEKKuONCvDYy9z8-jlSp9BYDSpgi6Nq0_5aEHPxQw6SQZ8OaNXxTFXP22PrP6_dm1PK532iqIPHRPrBXiqvwsk_qB8OAeKubAwbpaSGgvsMfz3e3jloG7JhxatbneAib-tFOYF4-dC1cnC7v96WsJ0BgxIalmzapj16MhCyQbiROREIkBiJvxo9o5GFLNM-zpmhB9t-BuMQ_cYn2">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -right-10 bg-white/40 backdrop-blur-md p-6 rounded-2xl premium-shadow z-20 floating delay-700 hidden md:block">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-tomato-pop/20 p-2 rounded-lg">
+                                <span class="material-symbols-outlined text-tomato-pop"
+                                    style="font-variation-settings: 'FILL' 1;">bolt</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-charcoal-text">Fast Delivery</p>
+                                <p class="text-[10px] text-secondary">Vijay Nagar Hub</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Trust Indicators -->
+        <section class="bg-warm-beige py-12">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-3">light_mode</span>
+                    <h3 class="font-headline-md text-sm md:text-md text-deep-forest">Fresh Every Morning</h3>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-3">agriculture</span>
+                    <h3 class="font-headline-md text-sm md:text-md text-deep-forest">Locally Sourced</h3>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-3">verified</span>
+                    <h3 class="font-headline-md text-sm md:text-md text-deep-forest">Nutritionist Approved</h3>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-3">local_shipping</span>
+                    <h3 class="font-headline-md text-sm md:text-md text-deep-forest">Same-Day Delivery</h3>
+                </div>
+            </div>
+        </section>
+        <!-- Subscription Plans -->
+        <section class="py-stack-lg bg-surface">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="font-headline-lg text-headline-lg text-charcoal-text mb-4">Choose Your Freshness Journey
+                    </h2>
+                    <p class="text-secondary font-body-md max-w-xl mx-auto">Flexible plans that fit your healthy
+                        lifestyle. No commitments, pause anytime.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Daily Plan -->
+                    <div
+                        class="bg-white rounded-3xl p-8 border border-outline-variant hover:border-primary transition-all premium-shadow group">
+                        <div class="mb-6">
+                            <span class="font-label-caps text-label-caps text-secondary uppercase">Standard</span>
+                            <h3 class="font-headline-lg text-headline-md mt-2">Daily Fresh</h3>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-3xl font-bold">₹249</span>
+                            <span class="text-secondary">/ meal</span>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                1 Daily Salad Bowl
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Personalized Dressing
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Morning Delivery
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border-2 border-primary text-primary font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">Get
+                            Started</button>
+                    </div>
+                    <!-- Weekly Plan (Featured) -->
+                    <div
+                        class="bg-deep-forest rounded-3xl p-8 transform scale-105 z-10 shadow-xl relative overflow-hidden">
+                        <div
+                            class="absolute top-4 right-4 bg-tomato-pop text-white font-label-caps text-[10px] px-3 py-1 rounded-full uppercase">
+                            Save 15%</div>
+                        <div class="mb-6 text-white">
+                            <span class="font-label-caps text-label-caps text-primary-fixed opacity-80 uppercase">Most
+                                Popular</span>
+                            <h3 class="font-headline-lg text-headline-md mt-2">Weekly Ritual</h3>
+                        </div>
+                        <div class="mb-8 text-white">
+                            <span class="text-3xl font-bold">₹1499</span>
+                            <span class="text-secondary-fixed opacity-70">/ 6 days</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 text-white">
+                            <li class="flex items-center gap-3 text-sm">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Mon - Sat Delivery
+                            </li>
+                            <li class="flex items-center gap-3 text-sm">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Calorie Tracked Meals
+                            </li>
+                            <li class="flex items-center gap-3 text-sm">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Free Smoothie on Wed
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary-container transition-all">Subscribe
+                            Now</button>
+                    </div>
+                    <!-- Monthly Plan -->
+                    <div
+                        class="bg-white rounded-3xl p-8 border border-outline-variant hover:border-primary transition-all premium-shadow group">
+                        <div
+                            class="absolute top-4 right-4 bg-primary text-white font-label-caps text-[10px] px-3 py-1 rounded-full uppercase">
+                            Best Value</div>
+                        <div class="mb-6">
+                            <span class="font-label-caps text-label-caps text-secondary uppercase">Elite</span>
+                            <h3 class="font-headline-lg text-headline-md mt-2">Monthly Vitality</h3>
+                        </div>
+                        <div class="mb-8">
+                            <span class="text-3xl font-bold">₹5499</span>
+                            <span class="text-secondary">/ month</span>
+                        </div>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                26 Days of Freshness
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Nutritionist Consult
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-secondary">
+                                <span class="material-symbols-outlined text-lime-vibe text-lg">check_circle</span>
+                                Custom Macronutrient Mix
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border-2 border-primary text-primary font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">Become
+                            Elite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Build Your Bowl Preview -->
+        <section class="py-24 overflow-hidden">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop bg-white rounded-[48px] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 shadow-2xl relative">
+                <div class="flex-1">
+                    <h2 class="font-headline-lg text-headline-lg mb-6">Build Your Perfect Bowl</h2>
+                    <p class="text-secondary mb-10 font-body-lg">Don't like mushrooms? Want extra avocado? Customize
+                        every single ingredient to match your exact taste and dietary needs.</p>
+                    <div class="space-y-6">
+                        <div
+                            class="flex items-center justify-between p-4 rounded-2xl bg-warm-beige/50 border border-outline-variant">
+                            <span class="font-semibold">Step 1: Choose Base</span>
+                            <span class="text-primary font-label-caps">Quinoa &amp; Kale</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-4 rounded-2xl border border-outline-variant opacity-60">
+                            <span class="font-semibold">Step 2: Add Protein</span>
+                            <span class="text-secondary text-sm">Grilled Chicken / Paneer</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-4 rounded-2xl border border-outline-variant opacity-60">
+                            <span class="font-semibold">Step 3: Pick Veggies</span>
+                            <span class="text-secondary text-sm">Up to 5 choices</span>
+                        </div>
+                    </div>
+                    <button
+                        class="mt-10 bg-charcoal-text text-white px-8 py-4 rounded-full font-bold hover:bg-black transition-all flex items-center gap-2">
+                        Try Build It Now
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="flex-1 relative w-full aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-br from-lime-vibe/10 to-transparent rounded-full -z-10">
+                    </div>
+                    <img class="w-full h-full object-contain"
+                        data-alt="A minimalist, top-down clean view of multiple small ceramic bowls containing fresh salad ingredients: quinoa, sliced grilled chicken, roasted sweet potatoes, edamame beans, and a small glass jar of lemon-tahini dressing. The layout is structured like a Bento grid, very aesthetic, and emphasizes freshness. Light mode, bright, and clean wellness photography."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqhgBlihu5jmLwe1NIFYLng7BgcDAEtiHocjY352vQ13jea5YQibTQTv-2qo84vQZchs89SBxvHs0Z3EoEOs2QXDWpaVwBPVk4XYFpbhT_Kytd-OW7ZcPXP7JZNOBbvaJox7TB0uOFvpi5n82rjqAxSTyhC8d_OnvW9dBUQgq_j5FNH8pL_Od5Noj87Mq2snM0zc5eP1fYy3w4EuVvatkJ0MrJzvj7sdloMOyO-ZEPOunTqp2eOUdr">
+                </div>
+            </div>
+        </section>
+        <!-- Today's Fresh Menu -->
+        <section class="py-stack-lg">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg">Today's Fresh Picks</h2>
+                        <p class="text-secondary mt-2">New menu daily. Fresh from Rau organic farms.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-soft-mint transition-all">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-soft-mint transition-all">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <!-- Product Card-->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden rounded-3xl aspect-[4/5] mb-4 bg-surface-container">
+                            <div class="absolute top-3 right-3 z-20">
+                                <span
+                                    class="bg-tomato-pop text-white text-[10px] font-bold px-2 py-1 rounded-full">Keto</span>
+                            </div>
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Close up of a Mediterranean Salad Bowl with olives, feta cheese, chickpeas, and fresh bell peppers. Premium lighting, shallow depth of field, bright and vibrant greens. White ceramic bowl on a light-colored wooden table background."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsFUsz14InIpCZP3LQIrzYY0bu_Ht2c3LTwisSaQd8ARmik-3hNRuyief-rNrYGZL0SaHQy7dCb1FNWGLYvyDcx1olstCNjPrA9LD159_pYGOUTpj7aljl7qBdq3uq1ugq47daIvoEikfV7Q78HaTG31Td_LEk0ZLwqI8yspu_vBCNzXWoS6XMObQYF0c6R81d443E6SVmm-xCwX2_wGj86nxnzvNYbpOLGphbI3TkyovLjQXPsr9K">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <h3 class="font-headline-md text-md mb-1">Mediterranean Zen</h3>
+                        <div class="flex gap-4 mb-4">
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">local_fire_department</span> 340
+                                cal</span>
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">fitness_center</span> 12g protein</span>
+                        </div>
+                        <button
+                            class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary transition-all font-semibold flex items-center justify-center gap-2">
+                            Add to Subscription
+                        </button>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden rounded-3xl aspect-[4/5] mb-4 bg-surface-container">
+                            <div class="absolute top-3 right-3 z-20">
+                                <span
+                                    class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full">Vegan</span>
+                            </div>
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A Japanese-inspired salad bowl with edamame, shredded carrots, purple cabbage, and a sesame dressing swirl. The colors are very vibrant against a neutral background. Sharp details, soft atmospheric lighting, modern food aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuApJQ-tKrx_WqgBYt4uZKB7aHkXFpxNunv7rGJjoYXTnyLudXhlRVDu518-kb3upAMtr3JBaXmY0bO8tYy2KrpTT6NGsVCeJgXAk1TlC0-GuI1uO4b9B2oDFtjPWuMM6MsF0gcNyllVFsJzmghKeopFaH-9QNkmcVSGpHaCQ70EkD0MK8MYRoeE5wsfJE7lVocrSJBdkprBGW_ph78OTkZeGk9WL0ypaBxG5Baw1HEWVYEzUTqnFRAj">
+                        </div>
+                        <h3 class="font-headline-md text-md mb-1">Shogun Power</h3>
+                        <div class="flex gap-4 mb-4">
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">local_fire_department</span> 290
+                                cal</span>
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">fitness_center</span> 15g protein</span>
+                        </div>
+                        <button
+                            class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary transition-all font-semibold flex items-center justify-center gap-2">
+                            Add to Subscription
+                        </button>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden rounded-3xl aspect-[4/5] mb-4 bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A hearty Harvest Grain Bowl with roasted butternut squash, pomegranate seeds, kale, and toasted walnuts. Warm and cozy color palette, high-contrast fresh ingredients. Top-down view, professional culinary photography."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuJsibzZzkUiChVuL1hD5qm7aEdoQ-YxqcjqTLC3gSXrfs09i7dDXw0Okj_cd2o9RCuy2O3HSMN6jiIFxjMEcxmyXzjPnZ8YbUIz_xkF_ARVcYDgkN6c3z9oenYT1XZwD0nu7qPT4zoAwLBoWkQe-mU5Dj2y-fFAFXv947_jx1NRDpxDaX5OvkWUkFQZJNLE6jH_2Gm54-SvvuLhmr51dDAi4w71ta9ixGUAb20wFT3ZNzgO6_Y8YB">
+                        </div>
+                        <h3 class="font-headline-md text-md mb-1">Autumn Harvest</h3>
+                        <div class="flex gap-4 mb-4">
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">local_fire_department</span> 410
+                                cal</span>
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">fitness_center</span> 10g protein</span>
+                        </div>
+                        <button
+                            class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary transition-all font-semibold flex items-center justify-center gap-2">
+                            Add to Subscription
+                        </button>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden rounded-3xl aspect-[4/5] mb-4 bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Tropical mango and avocado salad with shrimp, fresh chili, and lime. Bright, summery vibes, very colorful and fresh. Professional lighting, premium food-delivery app visual style."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA08U8_JBKSrbz8sh6fvsvZkWvbfquvpkNsA2Fj3vKGnfi7UlIiLX08NW9kF5TePOBqstiGdi7G9VpWSrvNmw3zx0v5hUteR2Ii3n_S7ZeajECTmub_hqIwkmS46MvqklRvfJYq-zU3J8GLXGOiRyZ8DJ_tmUXHOUWWr5jMFRszvQLLnbZPD6c0CQgBWTdtoDMEz3IsQQv_Fwm-51N0R0LDsSCGeBjJzt_yWIHoKjcePr8KtEjVT8XJ">
+                        </div>
+                        <h3 class="font-headline-md text-md mb-1">Tropical Punch</h3>
+                        <div class="flex gap-4 mb-4">
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">local_fire_department</span> 320
+                                cal</span>
+                            <span class="text-xs text-secondary flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">fitness_center</span> 22g protein</span>
+                        </div>
+                        <button
+                            class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary transition-all font-semibold flex items-center justify-center gap-2">
+                            Add to Subscription
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Delivery Areas -->
+        <section class="bg-soft-mint py-16">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop text-center">
+                <h2 class="font-headline-md text-headline-md text-deep-forest mb-8">Currently Serving Freshness In</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-white px-6 py-3 rounded-full font-bold premium-shadow">Vijay Nagar</span>
+                    <span class="bg-white px-6 py-3 rounded-full font-bold premium-shadow">Palasia</span>
+                    <span class="bg-white px-6 py-3 rounded-full font-bold premium-shadow">Scheme 140</span>
+                    <span class="bg-white px-6 py-3 rounded-full font-bold premium-shadow">Bhawarkua</span>
+                    <span class="bg-white px-6 py-3 rounded-full font-bold premium-shadow">Manorama Ganj</span>
+                    <span
+                        class="bg-white/50 px-6 py-3 rounded-full font-bold text-deep-forest/40 border border-deep-forest/10">Saket
+                        (Coming Soon)</span>
+                </div>
+                <p class="mt-10 text-deep-forest/70 font-body-md italic flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-primary">info</span>
+                    Freshly picked from organic farms near Rau – arriving soon to your doorstep!
+                </p>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-warm-beige dark:bg-surface-dim full-width p-gutter">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg max-w-[1200px] mx-auto px-margin-desktop py-stack-lg">
+            <div class="col-span-1 md:col-span-1">
+                <div class="font-headline-lg text-headline-lg text-primary mb-6">IndoreGreens</div>
+                <p class="text-secondary dark:text-secondary-fixed-dim text-sm leading-relaxed">
+                    Premium Salad Subscriptions designed for the healthy urban lifestyle in Indore. We bring farm-fresh
+                    quality right to your doorstep.
+                </p>
+            </div>
+            <div class="col-span-1">
+                <h4 class="font-bold text-deep-forest mb-6">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Daily Menu</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Build Your Bowl</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Weekly Subscriptions</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Nutrition Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1">
+                <h4 class="font-bold text-deep-forest mb-6">Support</h4>
+                <ul class="space-y-4">
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Contact Indore Hub</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Privacy Policy</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Terms of Service</a></li>
+                    <li class=""><a
+                            class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors underline-offset-4 hover:underline"
+                            href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="col-span-1">
+                <h4 class="font-bold text-deep-forest mb-6">Stay Fresh</h4>
+                <p class="text-xs text-secondary mb-4">Get healthy tips and menu updates.</p>
+                <div class="flex gap-2">
+                    <input
+                        class="bg-white border-none rounded-lg px-4 py-2 w-full text-sm focus:ring-1 focus:ring-primary"
+                        placeholder="Email" type="email">
+                    <button class="bg-primary text-white p-2 rounded-lg">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <a class="w-8 h-8 rounded-full bg-soft-mint flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+                    <a class="w-8 h-8 rounded-full bg-soft-mint flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined text-sm">camera_alt</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-[1200px] mx-auto border-t border-secondary/10 mt-12 pt-8 text-center">
+            <p class="text-secondary dark:text-secondary-fixed-dim font-body-md text-sm">
+                © 2024 IndoreGreens. Serving Fresh Vitality in Vijay Nagar, Palasia, and beyond.
+            </p>
+        </div>
+    </footer>
+    <!-- Back to top sticky -->
+    <a class="fixed bottom-8 right-8 w-12 h-12 bg-white rounded-full premium-shadow flex items-center justify-center text-primary z-40 hover:scale-110 transition-transform md:hidden"
+        href="#">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </a>
+    <script>
+        // Simple Micro-interaction for subscription cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('scale-[1.01]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
